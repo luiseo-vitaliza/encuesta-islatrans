@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encuesta de nivelación · IA · Islatrans · Vitaliza Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Oxygen:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root{
+    --dark:#1b2e28; --green:#187362; --green-light:#1d8a76; --green-pale:#e8f2ef;
+    --gold:#D4AF37; --gold-dark:#b8961e; --gold-pale:#fdf8e8;
+    --slate:#1B4840; --slate-pale:#eef3f1;
+    --white:#fff; --bg:#f5f7f5; --text:#1b2e28; --text-mid:#3d5248; --text-muted:#6b7f78; --border:#dde8e3;
+    --shadow:0 2px 16px rgba(27,46,40,0.07); --shadow-md:0 4px 24px rgba(27,46,40,0.12);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Oxygen',sans-serif;background:var(--bg);color:var(--text);line-height:1.65;font-size:15px;}
+  h1,h2,h3,h4{font-family:'Be Vietnam Pro',sans-serif;color:var(--dark);}
+  .bar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:var(--dark);color:#fff;padding:11px 22px;border-bottom:2px solid var(--gold);}
+  .bar .b-left{font-size:13px;color:rgba(255,255,255,.82);}
+  .bar .b-left strong{color:#fff;}
+  .bar button{background:var(--green);color:#fff;border:none;padding:8px 14px;border-radius:6px;font-size:12.5px;font-weight:700;cursor:pointer;margin-left:8px;font-family:'Oxygen',sans-serif;}
+  .bar button:hover{background:var(--green-light);}
+  .bar button.gold{background:var(--gold);color:var(--dark);}
+  .hero{background:var(--dark);padding:40px 40px 44px;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:-100px;right:-80px;width:360px;height:360px;background:radial-gradient(circle,rgba(24,115,98,.22) 0%,transparent 68%);}
+  .hero-nav{display:flex;align-items:center;gap:14px;margin-bottom:30px;position:relative;z-index:2;}
+  .logo img{height:32px;filter:brightness(0) invert(1);}
+  .logo-x{color:rgba(255,255,255,.25);font-size:16px;font-weight:300;}
+  .logo-client img{height:36px;display:block;}
+  .hero-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#5ec9b0;margin-bottom:16px;position:relative;z-index:2;}
+  .hero-eyebrow::before{content:'';width:26px;height:2px;background:#5ec9b0;}
+  .hero h1{font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:#fff;margin-bottom:14px;position:relative;z-index:2;}
+  .hero h1 .accent{color:var(--gold);}
+  .hero p{font-size:15px;color:rgba(255,255,255,.66);font-weight:300;max-width:660px;position:relative;z-index:2;line-height:1.65;}
+  .hero p strong{color:#fff;font-weight:600;}
+  .wrap{max-width:780px;margin:0 auto;padding:34px 26px 70px;}
+  .intro{background:var(--white);border:1px solid var(--border);border-left:4px solid var(--green);border-radius:10px;padding:22px 26px;margin-bottom:24px;box-shadow:var(--shadow);}
+  .intro h3{font-size:16px;margin-bottom:8px;}
+  .intro p{font-size:13.5px;color:var(--text-mid);line-height:1.7;}
+  .intro p strong{color:var(--dark);}
+  .intro .goals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;}
+  .goal{background:var(--green-pale);border:1px solid rgba(24,115,98,.2);border-radius:9px;padding:12px 14px;font-size:12.5px;color:var(--text-mid);line-height:1.5;}
+  .goal b{color:var(--green);display:block;font-family:'Be Vietnam Pro',sans-serif;font-size:11px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:3px;}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:22px 26px;margin-bottom:18px;box-shadow:var(--shadow);}
+  .card-h{display:flex;align-items:center;gap:12px;margin-bottom:16px;}
+  .card-h .n{width:30px;height:30px;border-radius:8px;background:var(--gold-pale);color:var(--gold-dark);display:flex;align-items:center;justify-content:center;font-family:'Be Vietnam Pro',sans-serif;font-weight:800;font-size:13px;flex-shrink:0;}
+  .card-h h2{font-size:18px;font-weight:700;}
+  .card-h .sub{font-size:12px;color:var(--text-muted);}
+  .field{margin-bottom:6px;}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--text-mid);margin-bottom:6px;}
+  .field input[type=text]{width:100%;font-family:'Oxygen',sans-serif;font-size:14px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);}
+  .field input[type=text]:focus{outline:none;border-color:var(--green);background:#fff;}
+  .dep-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;}
+  .dep-btn{display:flex;align-items:center;gap:10px;text-align:left;background:var(--bg);border:1.5px solid var(--border);border-radius:10px;padding:13px 16px;font-family:'Oxygen',sans-serif;font-size:13.5px;font-weight:700;color:var(--text-mid);cursor:pointer;transition:all .15s;}
+  .dep-btn i{color:var(--green);font-size:16px;}
+  .dep-btn:hover{border-color:var(--green);background:#fff;}
+  .dep-btn.on{border-color:var(--green);background:var(--green-pale);color:var(--dark);box-shadow:0 0 0 3px rgba(24,115,98,.12);}
+  .block-h{display:flex;align-items:center;gap:12px;margin:30px 0 8px;flex-wrap:wrap;}
+  .block-h .tag{font-family:'Be Vietnam Pro',sans-serif;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--green);padding:5px 12px;border-radius:20px;}
+  .block-h.b .tag{background:var(--gold-dark);}
+  .block-h h3{font-size:17px;font-weight:700;}
+  .block-note{font-size:12.5px;color:var(--green);background:var(--green-pale);border-radius:8px;padding:9px 14px;margin:0 0 14px;line-height:1.5;}
+  .q{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:12px;box-shadow:var(--shadow);}
+  .q-t{font-size:14px;font-weight:700;color:var(--dark);line-height:1.5;margin-bottom:12px;}
+  .q-n{display:inline-block;font-family:'Be Vietnam Pro',sans-serif;font-size:10.5px;font-weight:800;color:var(--green);background:var(--green-pale);border-radius:5px;padding:2px 7px;margin-right:7px;}
+  .q-t .opt-hint{font-weight:400;font-size:11.5px;color:var(--text-muted);}
+  .q-note{font-size:11.5px;color:var(--text-muted);line-height:1.45;margin:-6px 0 11px;}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;}
+  .opt{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--text-mid);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 13px;cursor:pointer;transition:all .12s;line-height:1.3;}
+  .opt:hover{border-color:var(--green);}
+  .opt input{accent-color:var(--green);width:15px;height:15px;cursor:pointer;}
+  .otra-txt{font-family:'Oxygen',sans-serif;font-size:12.5px;padding:7px 11px;border:1px solid var(--border);border-radius:8px;background:var(--bg);width:100%;max-width:280px;margin-top:8px;}
+  .otra-txt:focus{outline:none;border-color:var(--green);background:#fff;}
+  textarea{width:100%;font-family:'Oxygen',sans-serif;font-size:13.5px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--bg);resize:vertical;line-height:1.5;}
+  textarea:focus{outline:none;border-color:var(--green);background:#fff;}
+  .sub{margin:6px 0 14px;padding:2px 0 2px 16px;border-left:3px solid var(--green-pale);}
+  .sub-h{display:flex;align-items:center;gap:8px;font-family:'Be Vietnam Pro',sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green);margin:10px 0 10px;}
+  .sub-h i{font-size:12px;}
+  .dept-block{margin-top:6px;border:1px solid var(--border);border-radius:14px;padding:16px 18px 6px;}
+  .dept-block.d-admin{background:var(--green-pale);border-color:rgba(24,115,98,.28);}
+  .dept-block.d-conta{background:var(--gold-pale);border-color:rgba(212,175,55,.4);}
+  .dept-block.d-mkt{background:#e9f7f2;border-color:rgba(29,138,118,.30);}
+  .dept-block.d-ger{background:var(--slate-pale);border-color:rgba(27,72,64,.24);}
+  .dept-block .sub{border-left-color:var(--green);}
+  .dept-banner{display:flex;align-items:center;gap:14px;padding:13px 16px;border-radius:10px;margin-bottom:14px;color:#fff;}
+  .dept-block.d-admin .dept-banner{background:var(--green);}
+  .dept-block.d-conta .dept-banner{background:var(--gold-dark);}
+  .dept-block.d-mkt .dept-banner{background:var(--green-light);}
+  .dept-block.d-ger .dept-banner{background:var(--slate);}
+  .dept-banner .db-ico{width:38px;height:38px;border-radius:9px;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+  .dept-banner h3{color:#fff;font-size:17px;font-weight:800;}
+  .dept-banner .db-sub{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.82);}
+  .pending{background:var(--gold-pale);border:1px dashed rgba(212,175,55,.5);border-radius:10px;padding:24px;text-align:center;color:var(--gold-dark);font-size:13.5px;font-weight:600;}
+  .pending i{font-size:20px;display:block;margin-bottom:8px;}
+  .end{margin-top:26px;text-align:center;}
+  .end button{background:var(--green);color:#fff;border:none;padding:14px 26px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer;font-family:'Be Vietnam Pro',sans-serif;box-shadow:var(--shadow-md);}
+  .end button:hover{background:var(--green-light);}
+  .end .alt{display:block;margin-top:12px;font-size:12.5px;color:var(--text-muted);}
+  .end .alt a{color:var(--green);cursor:pointer;text-decoration:underline;}
+  .enviado{margin-top:16px;background:var(--green-pale);border:1px solid rgba(24,115,98,.3);color:var(--green);border-radius:10px;padding:15px 18px;font-weight:700;font-size:14px;line-height:1.5;}
+  .enviado i{margin-right:8px;}
+  .end button[disabled],.bar button[disabled]{opacity:.6;cursor:wait;}
+  .foot{margin-top:30px;text-align:center;font-size:12px;color:var(--text-muted);line-height:1.7;}
+  .foot strong{color:var(--text-mid);}
+  @media(max-width:680px){
+    .hero{padding:30px 22px;} .wrap{padding:26px 16px 60px;}
+    .intro .goals,.dep-btns{grid-template-columns:1fr;}
+  }
+  @media print{
+    .bar,.dep-btns,.end button,.end .alt,.pending{display:none !important;}
+    body{background:#fff;font-size:11pt;} ,::before{box-shadow:none !important;-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;}
+    .q,.card,.intro,.sub{break-inside:avoid;page-break-inside:avoid;}
+    [hidden]{display:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="b-left"><strong>Encuesta de nivelación · IA.</strong> Pon tu nombre, elige tu departamento y responde. Al terminar, pulsa “Enviar respuestas”.</div>
+  <div>
+    <button class="gold btn-enviar" onclick="enviar()"><i class="fa-solid fa-paper-plane"></i> Enviar respuestas</button>
+    <button onclick="descargar()"><i class="fa-solid fa-download"></i> Descargar copia</button>
+    <button onclick="window.print()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+  </div>
+</div>
+<div class="hero">
+  <div class="hero-nav">
+    <div class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Vitaliza Agency"></div>
+    <span class="logo-x">×</span>
+    <div class="logo-client"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==" alt="Islatrans"></div>
+  </div>
+  <div class="hero-eyebrow">Antes de la formación · Cuestionario de nivelación</div>
+  <h1>¿Cómo te ayudamos mejor con la <span class="accent">IA</span>?</h1>
+  <p>Unos minutos, y no es un examen ni evalúa tu puesto: <strong>la IA viene a quitarte el trabajo pesado, no el trabajo</strong>. Cuéntanos qué te roba tiempo y preparamos la formación a tu medida, con ejemplos de tu día a día.</p>
+</div>
+<div class="wrap">
+  <div class="intro">
+    <h3>Para qué es esta encuesta</h3>
+    <p>Queremos que la formación sea útil desde el primer minuto. <strong>Esto no es un examen ni una evaluación de tu trabajo: nadie te pone nota.</strong> Solo nos dices qué te resultaría útil para que la formación valga la pena desde el principio. Marca la opción que más se acerque y escribe solo cuando te apetezca; <strong>solo verás las preguntas de tu departamento</strong>.</p>
+    <div class="goals">
+      <div class="goal"><b>1 · Tu relación con la IA</b>Qué has usado y cómo te llevas con ella, para ir a tu ritmo.</div>
+      <div class="goal"><b>2 · Dónde ganar tiempo</b>Qué tareas concretas te pesan más, para que la IA cargue con ellas.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><div class="n">0</div><div><h2>Empecemos</h2><div class="sub">Tu nombre y tu departamento</div></div></div>
+    <div class="field" style="margin-bottom:16px;">
+      <label for="f-nombre">Tu nombre (opcional)</label>
+      <input type="text" id="f-nombre" placeholder="Nombre y apellido">
+    </div>
+    <div class="field">
+      <label>¿En qué departamento trabajas? <span style="color:var(--green);">(elige uno para ver tus preguntas)</span></label>
+      <div class="dep-btns">
+        <button type="button" class="dep-btn" id="btn-admin" onclick="selDept('admin','Administración + Comercial')"><i class="fa-solid fa-people-arrows"></i> Administración + Comercial</button>
+        <button type="button" class="dep-btn" id="btn-conta" onclick="selDept('conta','Contabilidad')"><i class="fa-solid fa-calculator"></i> Contabilidad</button>
+        <button type="button" class="dep-btn" id="btn-mkt" onclick="selDept('mkt','Marketing')"><i class="fa-solid fa-bullhorn"></i> Marketing</button>
+        <button type="button" class="dep-btn" id="btn-ger" onclick="selDept('ger','Gerencia')"><i class="fa-solid fa-briefcase"></i> Gerencia</button>
+      </div>
+    </div>
+  </div>
+  <div class="block-h"><span class="tag">Bloque A · todos</span><h3>Tu relación con la IA hoy</h3></div>
+  <div class="q">
+    <div class="q-t"><span class="q-n">A1</span> ¿Has usado alguna herramienta de IA (Claude, ChatGPT, Gemini, Copilot…)?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="a1" value="Nunca"> Nunca</label>
+      <label class="opt"><input type="radio" name="a1" value="La he probado alguna vez"> La he probado alguna vez</label>
+      <label class="opt"><input type="radio" name="a1" value="La uso de vez en cuando"> La uso de vez en cuando</label>
+      <label class="opt"><input type="radio" name="a1" value="La uso casi a diario"> La uso casi a diario</label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="q-t"><span class="q-n">A2</span> ¿Para qué la has usado? <span class="opt-hint">(marca todas las que apliquen)</span></div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="a2" value="Aún para nada"> Aún para nada</label>
+      <label class="opt"><input type="checkbox" name="a2" value="Redactar o mejorar textos"> Redactar o mejorar textos</label>
+      <label class="opt"><input type="checkbox" name="a2" value="Resumir documentos"> Resumir documentos</label>
+      <label class="opt"><input type="checkbox" name="a2" value="Traducir"> Traducir</label>
+      <label class="opt"><input type="checkbox" name="a2" value="Buscar información"> Buscar información</label>
+      <label class="opt"><input type="checkbox" name="a2" value="Analizar datos o Excel"> Analizar datos o Excel</label>
+      <label class="opt"><input type="checkbox" name="a2" value="Crear imágenes o vídeo"> Crear imágenes o vídeo</label>
+      <label class="opt"><input type="checkbox" name="a2" value="Otra"> Otra</label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="q-t"><span class="q-n">A3</span> Un “prompt” es, simplemente, lo que le pides a la IA con tus palabras. ¿Te suena el término?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="a3" value="Ni idea"> Ni idea</label>
+      <label class="opt"><input type="radio" name="a3" value="Me suena"> Me suena</label>
+      <label class="opt"><input type="radio" name="a3" value="Sí, lo manejo"> Sí, lo manejo</label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="q-t"><span class="q-n">A4</span> ¿Cómo te llevas con la IA en tu trabajo?</div>
+    <div class="q-note">Con total sinceridad — el recelo es de lo más normal y nos ayuda a ir a tu ritmo.</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="a4" value="Con ganas de sacarle partido"> Con ganas de sacarle partido</label>
+      <label class="opt"><input type="radio" name="a4" value="Con curiosidad"> Con curiosidad</label>
+      <label class="opt"><input type="radio" name="a4" value="Me da bastante igual"> Me da bastante igual</label>
+      <label class="opt"><input type="radio" name="a4" value="Con un poco de recelo, la verdad"> Con un poco de recelo, la verdad</label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="q-t"><span class="q-n">A5</span> ¿Tienes ya cuenta creada en alguna IA? <span class="opt-hint">(nos ayuda a preparar tus accesos)</span></div>
+    <div class="opts">
+      <label class="opt"><input type="checkbox" name="a5" value="Claude"> Claude</label>
+      <label class="opt"><input type="checkbox" name="a5" value="ChatGPT"> ChatGPT</label>
+      <label class="opt"><input type="checkbox" name="a5" value="Gemini"> Gemini</label>
+      <label class="opt"><input type="checkbox" name="a5" value="Copilot"> Copilot</label>
+      <label class="opt"><input type="checkbox" name="a5" value="Ninguna"> Ninguna</label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="q-t"><span class="q-n">A6</span> Cuando aprendes algo nuevo, ¿qué te funciona mejor?</div>
+    <div class="opts">
+      <label class="opt"><input type="radio" name="a6" value="Que me lo expliquen paso a paso"> Que me lo expliquen paso a paso</label>
+      <label class="opt"><input type="radio" name="a6" value="Probar yo mismo"> Probar yo mismo</label>
+      <label class="opt"><input type="radio" name="a6" value="Una chuleta o guía corta"> Una chuleta o guía corta</label>
+      <label class="opt"><input type="radio" name="a6" value="Con vídeos"> Con vídeos</label>
+    </div>
+  </div>
+  <div class="q">
+    <div class="q-t"><span class="q-n">A7</span> ¿Qué te gustaría que la IA hiciera por ti? Y si algo te da respeto o dudas, cuéntanoslo. <span class="opt-hint">(opcional)</span></div>
+    <textarea rows="2" placeholder="Lo primero que se te ocurra — un deseo, una duda, un “ojalá esto se hiciera solo”…"></textarea>
+  </div>
+  <div class="block-h b"><span class="tag">Bloque B · tu área</span><h3>Tu día a día y dónde ganar tiempo</h3></div>
+  <div class="block-note"><i class="fa-solid fa-circle-info"></i> Aquí no juzgamos cómo trabajas. Solo buscamos las tareas pesadas o repetitivas para que la IA cargue con ellas y tú te quedes con lo que de verdad aporta.</div>
+  <div id="dep-none" class="pending">
+    <i class="fa-solid fa-arrow-up"></i>
+    Elige tu departamento arriba para ver las preguntas de tu área.
+  </div>
+  <div class="dept-block d-admin" id="dep-admin" hidden>
+    <div class="dept-banner"><div class="db-ico"><i class="fa-solid fa-people-arrows"></i></div><div><div class="db-sub">Preguntas de tu departamento</div><h3>Administración + Comercial</h3></div></div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B1</span> ¿Qué describe mejor tu puesto? <span class="opt-hint">(abrirá preguntas concretas de tu área)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="adm_rol" value="Más Administración" onchange="showSub('adm','admin')"> Más Administración</label>
+        <label class="opt"><input type="radio" name="adm_rol" value="Más Comercial" onchange="showSub('adm','comercial')"> Más Comercial</label>
+        <label class="opt"><input type="radio" name="adm_rol" value="Las dos cosas" onchange="showSub('adm','all')"> Las dos cosas</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B2</span> De tu trabajo, ¿cuáles son las tareas más pesadas o repetitivas para ti? <span class="opt-hint">(marca 2-3)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Pasar datos de llamadas/visitas a la ficha"> Pasar datos de llamadas/visitas a la ficha</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Redactar presupuestos"> Redactar presupuestos</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Seguimiento y cierre de presupuestos"> Seguimiento y cierre de presupuestos</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Cartas, reclamaciones o contratos"> Cartas, reclamaciones o contratos</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Correos repetitivos a clientes"> Correos repetitivos a clientes</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Control de vencimientos/listados en Excel"> Control de vencimientos/listados en Excel</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Avisos o comunicaciones a clientes"> Avisos o comunicaciones a clientes</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Buscar info en contratos o condiciones"> Buscar info en contratos o condiciones</label>
+        <label class="opt"><input type="checkbox" name="adm_b2" value="Otra"> Otra</label>
+      </div>
+      <input type="text" class="otra-txt" placeholder="Si marcaste “Otra”, ¿cuál?">
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B3</span> De esas tareas, ¿cuánto tiempo te llevan a la semana en total?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="adm_b3" value="Menos de 1 h"> Menos de 1 h</label>
+        <label class="opt"><input type="radio" name="adm_b3" value="1-3 h"> 1–3 h</label>
+        <label class="opt"><input type="radio" name="adm_b3" value="3-6 h"> 3–6 h</label>
+        <label class="opt"><input type="radio" name="adm_b3" value="Más de 6 h"> Más de 6 h</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B4</span> ¿Cuál te gustaría poder hacer en la mitad de tiempo?</div>
+      <textarea rows="2" placeholder="Esa tarea que ojalá se hiciera casi sola…"></textarea>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B5</span> Cuando escribes presupuestos, cartas o correos, ¿de qué partes?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="adm_b5" value="De cero cada vez"> De cero cada vez</label>
+        <label class="opt"><input type="radio" name="adm_b5" value="Plantillas que copio y modifico"> Plantillas que copio y modifico</label>
+        <label class="opt"><input type="radio" name="adm_b5" value="Casi no escribo"> Casi no escribo</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B6</span> ¿Recibes notas de voz, audios o apuntes que luego pasas a limpio?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="adm_b6" value="Sí, a menudo"> Sí, a menudo</label>
+        <label class="opt"><input type="radio" name="adm_b6" value="A veces"> A veces</label>
+        <label class="opt"><input type="radio" name="adm_b6" value="No"> No</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B7</span> Imagina poder escribir “¿qué cubre el seguro de un piano?” y que te conteste al momento leyendo tus condiciones. ¿Qué documento te gustaría poder consultar así?</div>
+      <textarea rows="2" placeholder="Ej.: las condiciones de los seguros, un contrato tipo, la normativa…"></textarea>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B8</span> ¿Qué material tuyo podrías facilitarnos para que la IA trabaje con tu contexto? <span class="opt-hint">(marca lo que tengas en digital)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="adm_b8" value="Procedimientos de recepción"> Procedimientos de recepción</label>
+        <label class="opt"><input type="checkbox" name="adm_b8" value="Tarifas y condiciones"> Tarifas y condiciones</label>
+        <label class="opt"><input type="checkbox" name="adm_b8" value="Plantillas (presupuesto, carta, contrato)"> Plantillas (presupuesto, carta, contrato)</label>
+        <label class="opt"><input type="checkbox" name="adm_b8" value="Una captura de los campos de la ficha (byMovers/Allbox)"> Una captura de los campos de la ficha (byMovers/Allbox)</label>
+        <label class="opt"><input type="checkbox" name="adm_b8" value="Nada de esto ahora mismo"> Nada de esto ahora mismo</label>
+      </div>
+    </div>
+    <div class="sub" data-sub="adm" id="sub-adm-admin" hidden>
+      <div class="sub-h"><i class="fa-solid fa-folder-open"></i> Preguntas de Administración</div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">AD1</span> En la recepción y toma de datos, ¿qué te lleva más tiempo? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="adm_ad1" value="Apuntar los datos de la llamada"> Apuntar los datos de la llamada</label>
+          <label class="opt"><input type="checkbox" name="adm_ad1" value="Crear la ficha del cliente"> Crear la ficha del cliente</label>
+          <label class="opt"><input type="checkbox" name="adm_ad1" value="Pasar los datos a byMovers"> Pasar los datos a byMovers</label>
+          <label class="opt"><input type="checkbox" name="adm_ad1" value="Coordinar con el comercial"> Coordinar con el comercial</label>
+          <label class="opt"><input type="checkbox" name="adm_ad1" value="Comprobar disponibilidad de fechas"> Comprobar disponibilidad de fechas</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">AD2</span> ¿Gestionas también trasteros / guardamuebles (Allbox)?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="adm_ad2" value="Sí, a menudo"> Sí, a menudo</label>
+          <label class="opt"><input type="radio" name="adm_ad2" value="A veces"> A veces</label>
+          <label class="opt"><input type="radio" name="adm_ad2" value="No"> No</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">AD3</span> Si gestionas trasteros, ¿qué parte cuesta más? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="adm_ad3" value="Asesorar al cliente (volumen/precio)"> Asesorar al cliente (volumen/precio)</label>
+          <label class="opt"><input type="checkbox" name="adm_ad3" value="Comprobar disponibilidad"> Comprobar disponibilidad</label>
+          <label class="opt"><input type="checkbox" name="adm_ad3" value="Hacer el contrato"> Hacer el contrato</label>
+          <label class="opt"><input type="checkbox" name="adm_ad3" value="Facturar"> Facturar</label>
+          <label class="opt"><input type="checkbox" name="adm_ad3" value="Comunicaciones a clientes"> Comunicaciones a clientes</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">AD4</span> ¿Qué vencimientos o documentos controlas en Excel? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="adm_ad4" value="Pólizas de seguro"> Pólizas de seguro</label>
+          <label class="opt"><input type="checkbox" name="adm_ad4" value="Permisos municipales de aparcamiento"> Permisos municipales de aparcamiento</label>
+          <label class="opt"><input type="checkbox" name="adm_ad4" value="ITV de vehículos"> ITV de vehículos</label>
+          <label class="opt"><input type="checkbox" name="adm_ad4" value="Documentación de vehículos"> Documentación de vehículos</label>
+          <label class="opt"><input type="checkbox" name="adm_ad4" value="Otros vencimientos"> Otros</label>
+          <label class="opt"><input type="checkbox" name="adm_ad4" value="No llevo este control"> No llevo este control</label>
+        </div>
+      </div>
+    </div>
+    <div class="sub" data-sub="adm" id="sub-adm-comercial" hidden>
+      <div class="sub-h"><i class="fa-solid fa-handshake"></i> Preguntas de Comercial</div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">CO1</span> ¿Cómo valoras normalmente una mudanza? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="adm_co1" value="Por fotos o vídeo del cliente"> Por fotos o vídeo del cliente</label>
+          <label class="opt"><input type="checkbox" name="adm_co1" value="Por listado de muebles"> Por listado de muebles</label>
+          <label class="opt"><input type="checkbox" name="adm_co1" value="Con visita al domicilio"> Con visita al domicilio</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">CO2</span> Del presupuesto, ¿qué parte te cuesta más? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="adm_co2" value="Calcular el cubicaje"> Calcular el cubicaje</label>
+          <label class="opt"><input type="checkbox" name="adm_co2" value="Poner el precio"> Poner el precio</label>
+          <label class="opt"><input type="checkbox" name="adm_co2" value="Redactar el presupuesto"> Redactar el presupuesto</label>
+          <label class="opt"><input type="checkbox" name="adm_co2" value="El seguimiento posterior"> El seguimiento posterior</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">CO3</span> ¿Cómo haces el seguimiento de un presupuesto enviado?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="adm_co3" value="Llamada"> Llamada</label>
+          <label class="opt"><input type="radio" name="adm_co3" value="Email"> Email</label>
+          <label class="opt"><input type="radio" name="adm_co3" value="WhatsApp"> WhatsApp</label>
+          <label class="opt"><input type="radio" name="adm_co3" value="No suelo hacer seguimiento"> No suelo hacer seguimiento</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">CO4</span> ¿Cuántos presupuestos preparas a la semana (aprox.)?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="adm_co4" value="0-5"> 0–5</label>
+          <label class="opt"><input type="radio" name="adm_co4" value="6-15"> 6–15</label>
+          <label class="opt"><input type="radio" name="adm_co4" value="16-30"> 16–30</label>
+          <label class="opt"><input type="radio" name="adm_co4" value="Más de 30"> Más de 30</label>
+        </div>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B9</span> Si te animas, en la sesión trabajamos con un ejemplo tuyo de verdad (lo traes o lo buscamos juntos en clase). ¿Te apetece? <span class="opt-hint">(una ficha, un presupuesto, una reclamación)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="adm_b9" value="Sí, lo traigo"> Sí, lo traigo</label>
+        <label class="opt"><input type="radio" name="adm_b9" value="Mejor lo vemos en clase"> Mejor lo vemos en clase</label>
+        <label class="opt"><input type="radio" name="adm_b9" value="Aún no lo sé"> Aún no lo sé</label>
+      </div>
+    </div>
+  </div>
+  <div class="dept-block d-conta" id="dep-conta" hidden>
+    <div class="dept-banner"><div class="db-ico"><i class="fa-solid fa-calculator"></i></div><div><div class="db-sub">Preguntas de tu departamento</div><h3>Contabilidad</h3></div></div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B1</span> ¿Con qué trabajas más? <span class="opt-hint">(abrirá preguntas concretas de tu área)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="con_rol" value="Más Factusol (facturación)" onchange="showSub('con','factu')"> Más Factusol (facturación)</label>
+        <label class="opt"><input type="radio" name="con_rol" value="Más Contasol (contabilidad)" onchange="showSub('con','conta')"> Más Contasol (contabilidad)</label>
+        <label class="opt"><input type="radio" name="con_rol" value="Las dos" onchange="showSub('con','all')"> Las dos</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B2</span> ¿Cuáles son las tareas más pesadas o repetitivas para ti? <span class="opt-hint">(marca 2-3)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="con_b2" value="Cuadres y conciliaciones"> Cuadres y conciliaciones</label>
+        <label class="opt"><input type="checkbox" name="con_b2" value="Informes/resúmenes para dirección"> Informes/resúmenes para dirección</label>
+        <label class="opt"><input type="checkbox" name="con_b2" value="Categorizar o clasificar gastos"> Categorizar o clasificar gastos</label>
+        <label class="opt"><input type="checkbox" name="con_b2" value="Reclamar cobros / avisar pagos"> Reclamar cobros / avisar pagos</label>
+        <label class="opt"><input type="checkbox" name="con_b2" value="Analizar rentabilidad por delegación/servicio"> Analizar rentabilidad por delegación/servicio</label>
+        <label class="opt"><input type="checkbox" name="con_b2" value="Consultas de normativa o IVA"> Consultas de normativa o IVA</label>
+        <label class="opt"><input type="checkbox" name="con_b2" value="Comunicaciones a proveedores"> Comunicaciones a proveedores</label>
+        <label class="opt"><input type="checkbox" name="con_b2" value="Otra"> Otra</label>
+      </div>
+      <input type="text" class="otra-txt" placeholder="Si marcaste “Otra”, ¿cuál?">
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B3</span> De esas tareas, ¿cuánto tiempo te llevan a la semana en total?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="con_b3" value="Menos de 1 h"> Menos de 1 h</label>
+        <label class="opt"><input type="radio" name="con_b3" value="1-3 h"> 1–3 h</label>
+        <label class="opt"><input type="radio" name="con_b3" value="3-6 h"> 3–6 h</label>
+        <label class="opt"><input type="radio" name="con_b3" value="Más de 6 h"> Más de 6 h</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B4</span> ¿Trabajas con datos exportados a Excel/CSV <span class="opt-hint">(un Excel, vamos)</span> desde Factusol/Contasol?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="con_b4" value="Sí, habitualmente"> Sí, habitualmente</label>
+        <label class="opt"><input type="radio" name="con_b4" value="A veces"> A veces</label>
+        <label class="opt"><input type="radio" name="con_b4" value="No"> No</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B5</span> ¿Te surgen dudas de normativa/IVA que agradecerías tener explicadas en claro y con la fuente?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="con_b5" value="Sí, a menudo"> Sí, a menudo</label>
+        <label class="opt"><input type="radio" name="con_b5" value="A veces"> A veces</label>
+        <label class="opt"><input type="radio" name="con_b5" value="No"> No</label>
+      </div>
+    </div>
+    <div class="sub" data-sub="con" id="sub-con-factu" hidden>
+      <div class="sub-h"><i class="fa-solid fa-file-invoice"></i> Facturación (Factusol)</div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">FA1</span> ¿Qué te lleva más tiempo en facturación? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="con_fa1" value="Emitir facturas a clientes"> Emitir facturas a clientes</label>
+          <label class="opt"><input type="checkbox" name="con_fa1" value="Registrar facturas de proveedores"> Registrar facturas de proveedores</label>
+          <label class="opt"><input type="checkbox" name="con_fa1" value="Control de cobros y pagos"> Control de cobros y pagos</label>
+          <label class="opt"><input type="checkbox" name="con_fa1" value="Seguimiento de facturas vencidas"> Seguimiento de facturas vencidas</label>
+          <label class="opt"><input type="checkbox" name="con_fa1" value="Comunicaciones a proveedores"> Comunicaciones a proveedores</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">FA2</span> ¿Reclamas cobros pendientes a clientes?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="con_fa2" value="Sí, a menudo"> Sí, a menudo</label>
+          <label class="opt"><input type="radio" name="con_fa2" value="A veces"> A veces</label>
+          <label class="opt"><input type="radio" name="con_fa2" value="No"> No</label>
+        </div>
+      </div>
+    </div>
+    <div class="sub" data-sub="con" id="sub-con-conta" hidden>
+      <div class="sub-h"><i class="fa-solid fa-book"></i> Contabilidad (Contasol)</div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">CN1</span> ¿Qué te lleva más tiempo en contabilidad? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="con_cn1" value="Asientos contables"> Asientos contables</label>
+          <label class="opt"><input type="checkbox" name="con_cn1" value="Conciliación bancaria"> Conciliación bancaria</label>
+          <label class="opt"><input type="checkbox" name="con_cn1" value="Balances y pérdidas y ganancias"> Balances y pérdidas y ganancias</label>
+          <label class="opt"><input type="checkbox" name="con_cn1" value="Preparar impuestos"> Preparar impuestos</label>
+          <label class="opt"><input type="checkbox" name="con_cn1" value="Análisis de costes"> Análisis de costes</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">CN2</span> ¿Preparas análisis de rentabilidad por delegación o tipo de servicio?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="con_cn2" value="Sí"> Sí</label>
+          <label class="opt"><input type="radio" name="con_cn2" value="A veces"> A veces</label>
+          <label class="opt"><input type="radio" name="con_cn2" value="No"> No</label>
+        </div>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B6</span> ¿Qué informe o tarea es la que más te pesa y te gustaría acelerar?</div>
+      <textarea rows="2" placeholder="Ej.: el resumen mensual para dirección, la conciliación…"></textarea>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B7</span> ¿Qué material podrías facilitarnos para trabajar con tu contexto? <span class="opt-hint">(marca lo que tengas en digital)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="con_b7" value="Un export de Factusol/Contasol (Excel/CSV)"> Un export de Factusol/Contasol (Excel/CSV)</label>
+        <label class="opt"><input type="checkbox" name="con_b7" value="Plan contable o circulares internas"> Plan contable o circulares internas</label>
+        <label class="opt"><input type="checkbox" name="con_b7" value="Plantillas de informes"> Plantillas de informes</label>
+        <label class="opt"><input type="checkbox" name="con_b7" value="Nada de esto ahora mismo"> Nada de esto ahora mismo</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B8</span> Si traes un export para la sesión, ¿qué contiene? <span class="opt-hint">(opcional — p. ej. delegación, tipo de servicio, importe)</span></div>
+      <textarea rows="2" placeholder="Las columnas o datos principales que incluye…"></textarea>
+    </div>
+  </div>
+  <div class="dept-block d-mkt" id="dep-mkt" hidden>
+    <div class="dept-banner"><div class="db-ico"><i class="fa-solid fa-bullhorn"></i></div><div><div class="db-sub">Preguntas de tu departamento</div><h3>Marketing</h3></div></div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B1</span> ¿De qué te encargas más? <span class="opt-hint">(abrirá preguntas concretas de tu área)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="mkt_rol" value="Contenido y redes" onchange="showSub('mkt','contenido')"> Contenido y redes</label>
+        <label class="opt"><input type="radio" name="mkt_rol" value="SEO y web" onchange="showSub('mkt','seo')"> SEO y web</label>
+        <label class="opt"><input type="radio" name="mkt_rol" value="Email y campañas" onchange="showSub('mkt','email')"> Email y campañas</label>
+        <label class="opt"><input type="radio" name="mkt_rol" value="De todo un poco" onchange="showSub('mkt','all')"> De todo un poco</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B2</span> ¿Cuáles son las tareas más pesadas o repetitivas para ti? <span class="opt-hint">(marca 2-3)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="Tener ideas / planificar"> Tener ideas / planificar</label>
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="Redactar posts para redes"> Redactar posts para redes</label>
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="Newsletters y campañas"> Newsletters y campañas</label>
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="Adaptar 1 contenido a varias redes"> Adaptar 1 contenido a varias redes</label>
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="SEO y palabras clave"> SEO y palabras clave</label>
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="Crear imágenes"> Crear imágenes</label>
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="Editar vídeo"> Editar vídeo</label>
+        <label class="opt"><input type="checkbox" name="mkt_b2" value="Otra"> Otra</label>
+      </div>
+      <input type="text" class="otra-txt" placeholder="Si marcaste “Otra”, ¿cuál?">
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B3</span> De esas tareas, ¿cuánto tiempo te llevan a la semana en total?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="mkt_b3" value="Menos de 1 h"> Menos de 1 h</label>
+        <label class="opt"><input type="radio" name="mkt_b3" value="1-3 h"> 1–3 h</label>
+        <label class="opt"><input type="radio" name="mkt_b3" value="3-6 h"> 3–6 h</label>
+        <label class="opt"><input type="radio" name="mkt_b3" value="Más de 6 h"> Más de 6 h</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B4</span> ¿Qué parte te cuesta más?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="mkt_b4" value="Tener las ideas"> Tener las ideas</label>
+        <label class="opt"><input type="radio" name="mkt_b4" value="Redactar"> Redactar</label>
+        <label class="opt"><input type="radio" name="mkt_b4" value="Producir (imagen y vídeo)"> Producir (imagen y vídeo)</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B5</span> ¿Cuántas piezas de contenido produces a la semana (aprox.)?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="mkt_b5" value="0"> 0</label>
+        <label class="opt"><input type="radio" name="mkt_b5" value="1-2"> 1–2</label>
+        <label class="opt"><input type="radio" name="mkt_b5" value="3-5"> 3–5</label>
+        <label class="opt"><input type="radio" name="mkt_b5" value="6-10"> 6–10</label>
+        <label class="opt"><input type="radio" name="mkt_b5" value="Más de 10"> Más de 10</label>
+      </div>
+    </div>
+    <div class="sub" data-sub="mkt" id="sub-mkt-contenido" hidden>
+      <div class="sub-h"><i class="fa-solid fa-hashtag"></i> Contenido y redes</div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">RE1</span> ¿En qué redes publicáis? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="mkt_re1" value="YouTube"> YouTube</label>
+          <label class="opt"><input type="checkbox" name="mkt_re1" value="Facebook"> Facebook</label>
+          <label class="opt"><input type="checkbox" name="mkt_re1" value="Instagram"> Instagram</label>
+          <label class="opt"><input type="checkbox" name="mkt_re1" value="TikTok"> TikTok</label>
+          <label class="opt"><input type="checkbox" name="mkt_re1" value="X"> X</label>
+          <label class="opt"><input type="checkbox" name="mkt_re1" value="LinkedIn"> LinkedIn</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">RE2</span> ¿Qué formato te cuesta más producir? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="mkt_re2" value="Post de texto"> Post de texto</label>
+          <label class="opt"><input type="checkbox" name="mkt_re2" value="Imagen / gráfica"> Imagen / gráfica</label>
+          <label class="opt"><input type="checkbox" name="mkt_re2" value="Vídeo corto / Reel"> Vídeo corto / Reel</label>
+          <label class="opt"><input type="checkbox" name="mkt_re2" value="Stories"> Stories</label>
+          <label class="opt"><input type="checkbox" name="mkt_re2" value="Guiones"> Guiones</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">RE3</span> ¿Editas vídeo tú mismo?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="mkt_re3" value="Sí, habitualmente"> Sí, habitualmente</label>
+          <label class="opt"><input type="radio" name="mkt_re3" value="A veces"> A veces</label>
+          <label class="opt"><input type="radio" name="mkt_re3" value="No"> No</label>
+        </div>
+      </div>
+    </div>
+    <div class="sub" data-sub="mkt" id="sub-mkt-seo" hidden>
+      <div class="sub-h"><i class="fa-solid fa-magnifying-glass"></i> SEO y web</div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">SE1</span> ¿Usas DinoRank?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="mkt_se1" value="Sí, lo manejo yo"> Sí, lo manejo yo</label>
+          <label class="opt"><input type="radio" name="mkt_se1" value="Lo ve otra persona/agencia"> Lo ve otra persona/agencia</label>
+          <label class="opt"><input type="radio" name="mkt_se1" value="No"> No</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">SE2</span> ¿Haces keyword research o contenido SEO para la web?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="mkt_se2" value="Sí"> Sí</label>
+          <label class="opt"><input type="radio" name="mkt_se2" value="A veces"> A veces</label>
+          <label class="opt"><input type="radio" name="mkt_se2" value="No"> No</label>
+        </div>
+      </div>
+    </div>
+    <div class="sub" data-sub="mkt" id="sub-mkt-email" hidden>
+      <div class="sub-h"><i class="fa-solid fa-envelope"></i> Email y campañas</div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">EM1</span> ¿Con qué frecuencia enviáis newsletters o campañas?</div>
+        <div class="opts">
+          <label class="opt"><input type="radio" name="mkt_em1" value="Cada mes"> Cada mes</label>
+          <label class="opt"><input type="radio" name="mkt_em1" value="Cada 2 meses"> Cada 2 meses</label>
+          <label class="opt"><input type="radio" name="mkt_em1" value="Esporádico"> Esporádico</label>
+          <label class="opt"><input type="radio" name="mkt_em1" value="No enviamos aún"> No enviamos aún</label>
+        </div>
+      </div>
+      <div class="q">
+        <div class="q-t"><span class="q-n">EM2</span> ¿Qué te cuesta más de una campaña? <span class="opt-hint">(marca todas)</span></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" name="mkt_em2" value="El asunto"> El asunto</label>
+          <label class="opt"><input type="checkbox" name="mkt_em2" value="El texto"> El texto</label>
+          <label class="opt"><input type="checkbox" name="mkt_em2" value="La segmentación"> La segmentación</label>
+          <label class="opt"><input type="checkbox" name="mkt_em2" value="El montaje"> El montaje</label>
+          <label class="opt"><input type="checkbox" name="mkt_em2" value="Las imágenes"> Las imágenes</label>
+        </div>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B6</span> ¿Qué contenido te gustaría multiplicar “1 → 10 piezas” para todos los canales?</div>
+      <textarea rows="2" placeholder="Ej.: un vídeo de una mudanza, un post de un trastero nuevo…"></textarea>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B7</span> ¿Qué material podrías facilitarnos para trabajar con tu contexto? <span class="opt-hint">(marca lo que tengas en digital)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="mkt_b7" value="Guía de estilo / marca"> Guía de estilo / marca</label>
+        <label class="opt"><input type="checkbox" name="mkt_b7" value="Campañas o posts anteriores"> Campañas o posts anteriores</label>
+        <label class="opt"><input type="checkbox" name="mkt_b7" value="Vídeos o fotos"> Vídeos o fotos</label>
+        <label class="opt"><input type="checkbox" name="mkt_b7" value="Accesos a las redes"> Accesos a las redes</label>
+        <label class="opt"><input type="checkbox" name="mkt_b7" value="Nada de esto ahora mismo"> Nada de esto ahora mismo</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B8</span> Si te animas, en la sesión trabajamos con un vídeo o post tuyo real. ¿Te apetece?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="mkt_b8" value="Sí, lo traigo"> Sí, lo traigo</label>
+        <label class="opt"><input type="radio" name="mkt_b8" value="Mejor lo vemos en clase"> Mejor lo vemos en clase</label>
+        <label class="opt"><input type="radio" name="mkt_b8" value="Aún no lo sé"> Aún no lo sé</label>
+      </div>
+    </div>
+  </div>
+  <div class="dept-block d-ger" id="dep-ger" hidden>
+    <div class="dept-banner"><div class="db-ico"><i class="fa-solid fa-briefcase"></i></div><div><div class="db-sub">Preguntas de tu departamento</div><h3>Gerencia</h3></div></div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B1</span> Como dirección, ¿qué tareas son las más pesadas o te roban más tiempo? <span class="opt-hint">(marca 2-3)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="ger_b1" value="Leer/analizar informes de delegaciones"> Leer/analizar informes de delegaciones</label>
+        <label class="opt"><input type="checkbox" name="ger_b1" value="Preparar reuniones"> Preparar reuniones</label>
+        <label class="opt"><input type="checkbox" name="ger_b1" value="Comunicados internos o a clientes"> Comunicados internos o a clientes</label>
+        <label class="opt"><input type="checkbox" name="ger_b1" value="Seguir los números clave (datos dispersos)"> Seguir los números clave (datos dispersos)</label>
+        <label class="opt"><input type="checkbox" name="ger_b1" value="Decidir sin los datos a mano"> Decidir sin los datos a mano</label>
+        <label class="opt"><input type="checkbox" name="ger_b1" value="Otra"> Otra</label>
+      </div>
+      <input type="text" class="otra-txt" placeholder="Si marcaste “Otra”, ¿cuál?">
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B2</span> De esas tareas, ¿cuánto tiempo te llevan a la semana en total?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="ger_b2" value="Menos de 1 h"> Menos de 1 h</label>
+        <label class="opt"><input type="radio" name="ger_b2" value="1-3 h"> 1–3 h</label>
+        <label class="opt"><input type="radio" name="ger_b2" value="3-6 h"> 3–6 h</label>
+        <label class="opt"><input type="radio" name="ger_b2" value="Más de 6 h"> Más de 6 h</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B3</span> ¿Qué informes revisas habitualmente? <span class="opt-hint">(marca todas)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="ger_b3" value="Ventas"> Ventas</label>
+        <label class="opt"><input type="checkbox" name="ger_b3" value="Rentabilidad por delegación"> Rentabilidad por delegación</label>
+        <label class="opt"><input type="checkbox" name="ger_b3" value="Ocupación de trasteros"> Ocupación de trasteros</label>
+        <label class="opt"><input type="checkbox" name="ger_b3" value="Tesorería / cobros"> Tesorería / cobros</label>
+        <label class="opt"><input type="checkbox" name="ger_b3" value="Operativa / equipos"> Operativa / equipos</label>
+        <label class="opt"><input type="checkbox" name="ger_b3" value="Otros"> Otros</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B4</span> ¿Tienes los datos clave de las delegaciones en Excel u hojas accesibles?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="ger_b4" value="Sí"> Sí</label>
+        <label class="opt"><input type="radio" name="ger_b4" value="En parte"> En parte</label>
+        <label class="opt"><input type="radio" name="ger_b4" value="No"> No</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B5</span> ¿Quién prepara hoy los informes que usas?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="ger_b5" value="Yo mismo"> Yo mismo</label>
+        <label class="opt"><input type="radio" name="ger_b5" value="Contabilidad"> Contabilidad</label>
+        <label class="opt"><input type="radio" name="ger_b5" value="Cada delegación"> Cada delegación</label>
+        <label class="opt"><input type="radio" name="ger_b5" value="Nadie de forma fija"> Nadie de forma fija</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B6</span> ¿Cada cuánto tienes reuniones de dirección o seguimiento?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="ger_b6" value="Semanal"> Semanal</label>
+        <label class="opt"><input type="radio" name="ger_b6" value="Quincenal"> Quincenal</label>
+        <label class="opt"><input type="radio" name="ger_b6" value="Mensual"> Mensual</label>
+        <label class="opt"><input type="radio" name="ger_b6" value="Sin periodicidad fija"> Sin periodicidad fija</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B7</span> ¿Cómo te ves usando la IA tú mismo?</div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="ger_b7" value="La usaré yo en mi día a día"> La usaré yo en mi día a día</label>
+        <label class="opt"><input type="radio" name="ger_b7" value="Para decisiones puntuales"> Para decisiones puntuales</label>
+        <label class="opt"><input type="radio" name="ger_b7" value="Prefiero que la use el equipo y yo veo resultados"> Prefiero que la use el equipo y yo veo resultados</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B8</span> ¿Qué cuadro de mando o números clave te gustaría tener siempre a la vista, y qué decisión te ayudaría a tomar?</div>
+      <textarea rows="2" placeholder="Ej.: ventas y ocupación de trasteros por delegación para decidir dónde reforzar…"></textarea>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B9</span> ¿Qué necesitas para confiar en usar la IA con datos de la empresa? <span class="opt-hint">(marca todas)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="checkbox" name="ger_b9" value="Saber qué datos son seguros"> Saber qué datos son seguros</label>
+        <label class="opt"><input type="checkbox" name="ger_b9" value="Ver resultados fiables"> Ver resultados fiables</label>
+        <label class="opt"><input type="checkbox" name="ger_b9" value="Formación del equipo"> Formación del equipo</label>
+        <label class="opt"><input type="checkbox" name="ger_b9" value="Control de costes"> Control de costes</label>
+        <label class="opt"><input type="checkbox" name="ger_b9" value="Mantener el criterio humano"> Mantener el criterio humano</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B10</span> Para construir tu cuadro de mando en la sesión, ¿podrás traer un export real de datos de delegaciones? <span class="opt-hint">(Excel/CSV, anonimizado si hace falta)</span></div>
+      <div class="opts">
+        <label class="opt"><input type="radio" name="ger_b10" value="Sí, lo traigo"> Sí, lo traigo</label>
+        <label class="opt"><input type="radio" name="ger_b10" value="Lo intentaré"> Lo intentaré</label>
+        <label class="opt"><input type="radio" name="ger_b10" value="Lo vemos en la sesión"> Lo vemos en la sesión</label>
+      </div>
+    </div>
+    <div class="q">
+      <div class="q-t"><span class="q-n">B11</span> ¿Qué proceso o departamento crees que se beneficiará antes?</div>
+      <textarea rows="2" placeholder="Por dónde empezarías tú…"></textarea>
+    </div>
+  </div>
+  <div class="end">
+    <button class="btn-enviar" onclick="enviar()"><i class="fa-solid fa-paper-plane"></i> &nbsp;Enviar respuestas</button>
+    <span class="alt">Al enviar, tus respuestas llegan directamente a Vitaliza. ¿Prefieres otra vía? <a onclick="descargar()">Descarga una copia</a> o <a onclick="window.print()">guárdalo en PDF</a>.</span>
+    <div id="enviado" class="enviado" hidden><i class="fa-solid fa-circle-check"></i> ¡Gracias! Tus respuestas se han enviado correctamente. Ya puedes cerrar esta página.</div>
+  </div>
+  <div class="foot">
+    <strong>Vitaliza Agency</strong> · luiseo@vitaliza.agency · 644 563 509<br>
+    Gracias por estos minutos: con ellos preparamos una formación a tu medida.
+  </div>
+</div>
+<script>
+  window.__dep = '';
+  function selDept(key,label){
+    window.__dep = label;
+    document.querySelectorAll('.dept-block').forEach(function(b){ b.hidden = true; });
+    document.getElementById('dep-none').hidden = true;
+    var blk = document.getElementById('dep-'+key);
+    if(blk) blk.hidden = false;
+    document.querySelectorAll('.dep-btn').forEach(function(b){ b.classList.remove('on'); });
+    var btn = document.getElementById('btn-'+key);
+    if(btn) btn.classList.add('on');
+    if(blk) blk.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function showSub(group, key){
+    document.querySelectorAll('[data-sub="'+group+'"]').forEach(function(el){
+      el.hidden = !(key==='all' || el.id===('sub-'+group+'-'+key));
+    });
+  }
+  var ENVIO_URL = "https://script.google.com/macros/s/AKfycbwzdDL4Cda4alxBWLQ8FrF9irWr0Payl1BI8Mg05quzc3OO5LUyGVTDbgOPyfY0bBfK/exec";
+  function construir(){
+    var nombre = (document.getElementById('f-nombre').value || '').trim() || '(sin nombre)';
+    var dep = window.__dep || '(departamento sin elegir)';
+    var out = [];
+    document.querySelectorAll('.q').forEach(function(q){
+      if(q.getClientRects().length === 0) return;
+      var qt = q.querySelector('.q-t');
+      var t = '';
+      if(qt){ var c = qt.cloneNode(true); var h = c.querySelector('.opt-hint'); if(h) h.remove(); t = c.innerText.replace(/\s+/g,' ').trim(); }
+      var ans = [];
+      q.querySelectorAll('input[type=radio]:checked, input[type=checkbox]:checked').forEach(function(i){ ans.push(i.value); });
+      q.querySelectorAll('textarea, input[type=text]').forEach(function(i){ if(i.value.trim()) ans.push(i.value.trim()); });
+      out.push(t + '\n   → ' + (ans.length ? ans.join('; ') : '(sin responder)'));
+    });
+    return { nombre: nombre, dep: dep, texto: out.join('\n\n') };
+  }
+  function descargar(){
+    if(!window.__dep){ if(!confirm('No has elegido departamento. ¿Descargar solo el bloque común?')) return; }
+    var d = construir();
+    var txt = 'ENCUESTA DE NIVELACIÓN · IA · ISLATRANS\n=================================\nNombre: '+d.nombre+'\nDepartamento: '+d.dep+'\n\n'+d.texto;
+    var blob = new Blob([txt], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    var slug = (window.__dep || 'comun').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+    var nslug = d.nombre.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+    a.download = 'encuesta-islatrans-' + slug + (nslug && nslug!=='sin-nombre' ? '-'+nslug : '') + '.txt';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  }
+  function enviar(){
+    if(!window.__dep){ alert('Antes de enviar, elige tu departamento arriba.'); return; }
+    var d = construir();
+    if(!ENVIO_URL || ENVIO_URL.indexOf('http') !== 0){
+      alert('Aún no está configurada la dirección de envío. Te descargamos las respuestas para que nos las hagas llegar.');
+      descargar(); return;
+    }
+    var btns = document.querySelectorAll('.btn-enviar');
+    btns.forEach(function(b){ b.disabled = true; });
+    var frame = document.createElement('iframe');
+    frame.name = 'envio_frame_' + Date.now();
+    frame.style.display = 'none';
+    document.body.appendChild(frame);
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = ENVIO_URL;
+    form.target = frame.name;
+    [['nombre', d.nombre], ['departamento', d.dep], ['respuestas', d.texto]].forEach(function(kv){
+      var i = document.createElement('input'); i.type = 'hidden'; i.name = kv[0]; i.value = kv[1]; form.appendChild(i);
+    });
+    document.body.appendChild(form);
+    var done = false;
+    function finish(){
+      if(done) return; done = true;
+      var ok = document.getElementById('enviado');
+      if(ok){ ok.hidden = false; ok.scrollIntoView({behavior:'smooth', block:'center'}); }
+      btns.forEach(function(b){ b.style.display = 'none'; });
+      setTimeout(function(){ try{ form.remove(); frame.remove(); }catch(e){} }, 1500);
+    }
+    frame.addEventListener('load', finish);
+    setTimeout(finish, 8000);
+    form.submit();
+  }
+</script>
+</body>
+</html>
